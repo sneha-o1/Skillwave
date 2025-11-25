@@ -1,0 +1,41 @@
+<section class="dashboard">
+  <div class="user-profile">
+    <img [src]="user.avatar" alt="User Avatar" />
+    <h2>Welcome back, {{ user.name }} 👋</h2>
+    <p>Keep learning and growing every day!</p>
+  </div>
+
+  <div class="stats">
+    <mat-card class="stat-card">
+      <h3>{{ enrolledCourses.length }}</h3>
+      <p>Enrolled Courses</p>
+    </mat-card>
+    <mat-card class="stat-card">
+      <h3>12h</h3>
+      <p>Total Learning Hours</p>
+    </mat-card>
+    <mat-card class="stat-card">
+      <h3>3</h3>
+      <p>Certificates Earned</p>
+    </mat-card>
+  </div>
+
+  <div class="section-header">
+    <h2>My Courses</h2>
+    <a routerLink="/my-courses" class="view-all">View All</a>
+  </div>
+
+  <div class="courses-grid">
+    <mat-card *ngFor="let course of enrolledCourses" class="course-card">
+      <img mat-card-image [src]="course.image" alt="{{ course.title }}" />
+      <mat-card-content>
+        <h3>{{ course.title }}</h3>
+        <p>Instructor: {{ course.instructor }}</p>
+        <button mat-raised-button color="primary" (click)="continueCourse(course.id)">
+          Continue
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</section>
+<app-footer></app-footer>

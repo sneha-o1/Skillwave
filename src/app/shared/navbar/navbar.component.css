@@ -1,0 +1,34 @@
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+a {
+  color: rgb(12, 2, 2);
+  text-decoration: none;
+  margin: 0 10px;
+}
+/* .b{
+  background-color: rgb(183, 175, 244);
+} */
+ a.active {
+  font-weight: bold;
+  color: #2f80ed;
+  border-bottom: 2px solid #2f80ed;
+}
+.nav{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 3rem;
+  transition: all 0.3s ease;
+}

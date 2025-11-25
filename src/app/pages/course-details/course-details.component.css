@@ -1,0 +1,58 @@
+.course-details {
+  padding: 3rem 8%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.details-card {
+  max-width: 700px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.details-card img {
+  height: 300px;
+  object-fit: cover;
+}
+
+mat-card-content {
+  padding: 1.5rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #222;
+}
+
+h3 {
+  color: #555;
+}
+
+.description {
+  margin-top: 1rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+.rating {
+  color: #ff9800;
+  font-weight: 500;
+  margin: 0.5rem 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.not-found {
+  text-align: center;
+  padding: 4rem;
+  font-size: 1.2rem;
+  color: #777;
+}

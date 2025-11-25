@@ -1,0 +1,75 @@
+.profile-dashboard {
+  padding: 3rem 8%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Profile Header */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid #1976d2;
+  background-color: white;
+}
+
+/* Stats Section */
+.stats-section {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1 1 200px;
+  text-align: center;
+  padding: 1.5rem 0;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #e3f2fd, #ffffff);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.stat-card h3 {
+  font-size: 2rem;
+  color: #1976d2;
+  margin-bottom: 0.3rem;
+}
+
+/* Learning Section */
+.learning-section {
+  margin-top: 2rem;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.course-card {
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.course-card img {
+  height: 150px;
+  object-fit: cover;
+}
+
+.no-courses-text {
+  color: #666;
+  font-style: italic;
+}

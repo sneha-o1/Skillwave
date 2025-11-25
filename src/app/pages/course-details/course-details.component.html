@@ -1,0 +1,38 @@
+<section class="course-details" *ngIf="course">
+  <mat-card class="details-card">
+    <img mat-card-image [src]="course.image" alt="{{ course.title }}" />
+
+    <mat-card-content>
+      <h1>{{ course.title }}</h1>
+      <h3>Instructor: {{ course.instructor }}</h3>
+      <p>⭐ {{ course.rating }} • {{ course.students }} students</p>
+      <p class="description">{{ course.description }}</p>
+
+      <div class="progress">
+        <p>
+          Progress: {{ (lessonsCompleted / totalLessons) * 100 | number:'1.0-0' }}%
+        </p>
+        <mat-progress-bar
+          mode="determinate"
+          [value]="(lessonsCompleted / totalLessons) * 100">
+        </mat-progress-bar>
+      </div>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="startLearning()">
+          Start Learning
+        </button>
+        <button mat-raised-button color="accent" (click)="completeLesson()">
+          Complete Lesson
+        </button>
+        <button mat-stroked-button color="warn" (click)="enrollCourse()">
+          Enroll Course
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</section>
+
+<section *ngIf="!course" class="not-found">
+  <p>⚠️ Course not found. Please return to the courses page.</p>
+</section>

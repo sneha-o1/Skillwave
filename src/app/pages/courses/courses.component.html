@@ -1,0 +1,39 @@
+<section class="courses-section">
+  <h1 class="page-title">Explore All Courses</h1>
+
+  <div class="filter-bar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search Courses</mat-label>
+      <input matInput placeholder="Search..." [(ngModel)]="searchKeyword" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="category-field">
+      <mat-label>Category</mat-label>
+      <mat-select [(ngModel)]="selectedCategory">
+        <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="courses-grid">
+    <mat-card
+      *ngFor="let course of filteredCourses"
+      class="course-card animate-on-scroll"
+      (click)="viewCourse(course.id)"
+    >
+      <img mat-card-image [src]="course.image" alt="{{ course.title }}" />
+      <mat-card-content>
+        <h3>{{ course.title }}</h3>
+        <p>👨‍🏫 {{ course.instructor }}</p>
+        <p>⭐ {{ course.rating }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="viewCourse(course.id)">View Details</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <p *ngIf="filteredCourses.length === 0" class="no-results">
+    No courses found matching your search.
+  </p>
+</section>

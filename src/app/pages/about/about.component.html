@@ -1,0 +1,56 @@
+<section class="about-hero">
+  <div class="content">
+    <h1>About SkillWave</h1>
+    <p>
+      At SkillWave, we empower learners to gain practical, in-demand skills
+      through hands-on, high-quality courses. Our mission is to make learning
+      accessible, enjoyable, and career-focused.
+    </p>
+  </div>
+  <img src="https://img.freepik.com/free-vector/online-learning-concept-illustration_114360-1061.jpg" alt="Learning" />
+</section>
+
+<section class="mission">
+  <h2>Our Mission & Vision</h2>
+  <div class="mission-grid">
+    <mat-card>
+      <mat-icon color="primary">lightbulb</mat-icon>
+      <h3>Innovative Learning</h3>
+      <p>
+        We believe in creativity and innovation to transform traditional
+        education into interactive and personalized experiences.
+      </p>
+    </mat-card>
+
+    <mat-card>
+      <mat-icon color="primary">people</mat-icon>
+      <h3>Global Community</h3>
+      <p>
+        Join a community of learners, mentors, and professionals from around the
+        world who share your passion for growth.
+      </p>
+    </mat-card>
+
+    <mat-card>
+      <mat-icon color="primary">workspace_premium</mat-icon>
+      <h3>Career Empowerment</h3>
+      <p>
+        We aim to bridge the gap between learning and employability by offering
+        industry-relevant skills.
+      </p>
+    </mat-card>
+  </div>
+</section>
+
+<section class="team">
+  <h2>Meet Our Instructors</h2>
+  <div class="instructors-grid">
+    <mat-card *ngFor="let instructor of instructors" class="instructor-card">
+      <img [src]="instructor.image" alt="{{ instructor.name }}" />
+      <h3>{{ instructor.name }}</h3>
+      <p>{{ instructor.role }}</p>
+    </mat-card>
+  </div>
+</section>
+
+<app-footer></app-footer>

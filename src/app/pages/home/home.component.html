@@ -1,0 +1,100 @@
+<!-- HERO SECTION -->
+<section class="hero" class="hero animate-on-scroll fade-up">
+  <div class="hero-content">
+    <h1>Learn New Skills Anytime, Anywhere</h1>
+    <p>Join thousands of learners and explore courses taught by industry experts.</p>
+
+    <div class="search-bar">
+     <input [(ngModel)]="searchKeyword" placeholder="Search courses..." />
+<button mat-raised-button color="primary" (click)="searchCourses()">Search</button>
+
+    </div>
+
+    <button class="browse-btn" [routerLink]="['/courses']">Browse All Courses</button>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://cdn.pixabay.com/photo/2023/03/16/08/46/blockchain-7856212_1280.jpg" alt="Learning illustration" />
+  </div>
+</section>
+
+<!-- FEATURED COURSES SECTION -->
+<section class="featured-courses" class="featured-courses animate-on-scroll fade-up">
+  <h2>Featured Courses</h2>
+
+  <div class="courses-grid">
+    <mat-card *ngFor="let course of featuredCourses" class="course-card">
+      <img mat-card-image [src]="course.image" alt="{{ course.title }}">
+      <mat-card-content>
+        <h3>{{ course.title }}</h3>
+        <p>Instructor: {{ course.instructor }}</p>
+        <div class="rating">
+          ⭐ {{ course.rating }} • {{ course.students }} students
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="viewCourse(course.id)">View Details</button>
+
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</section>
+
+<!-- EXPLORE BY CATEGORY -->
+<section class="categories" class="categories animate-on-scroll zoom-in">
+  <h2>Explore by Category</h2>
+  <div class="category-grid">
+    <div class="category-card" *ngFor="let cat of categories" (click)="filterByCategory(cat.name)">
+  <img [src]="cat.image" alt="{{ cat.name }}" />
+  <h4>{{ cat.name }}</h4>
+</div>
+
+  </div>
+</section>
+
+<!-- TRENDING COURSES -->
+<section class="trending-courses"  class="trending-courses animate-on-scroll slide-in-left">
+  <h2>Trending Now</h2>
+  <div class="trending-grid">
+    <mat-card *ngFor="let course of trendingCourses" class="trend-card">
+      <img mat-card-image [src]="course.image" alt="{{ course.title }}">
+      <mat-card-content>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.instructor }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</section>
+
+<!-- EXPLORE CAREER PATHS -->
+<section class="careers" class="careers animate-on-scroll slide-in-right">
+  <h2>Explore Career Paths</h2>
+  <div class="career-grid">
+    <div class="career-card" *ngFor="let career of careers">
+  <h3>{{ career.title }}</h3>
+  <p>{{ career.desc }}</p>
+  <button (click)="exploreCareer(career.keyword)">Explore</button>
+</div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <h2>What Our Learners Say</h2>
+  <div class="testimonial-grid">
+    <div class="testimonial-card" *ngFor="let t of testimonials">
+      <p>“{{ t.feedback }}”</p>
+      <h4>- {{ t.name }}</h4>
+    </div>
+  </div>
+</section>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" (click)="scrollToTop()" [class.show]="isVisible">
+  ↑
+</button>
+
+
+<!-- FOOTER -->
+<app-footer></app-footer>

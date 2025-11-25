@@ -1,0 +1,9 @@
+<section class="auth-section">
+  <h2>Welcome Back</h2>
+  <form (ngSubmit)="loginUser()" #loginForm="ngForm">
+    <input type="email" placeholder="Email" name="email" [(ngModel)]="email" required />
+    <input type="password" placeholder="Password" name="password" [(ngModel)]="password" required />
+    <button type="submit">Login</button>
+  </form>
+  <p>Don’t have an account? <a routerLink="/signup">Sign Up</a></p>
+</section>

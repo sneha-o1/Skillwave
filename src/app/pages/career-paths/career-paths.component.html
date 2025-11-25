@@ -1,0 +1,25 @@
+<section class="career-section">
+  <h2>Explore Career Paths</h2>
+  <p class="subtitle">Choose a path and start your learning journey today.</p>
+
+  <div class="career-grid">
+    <mat-card *ngFor="let path of careerPaths" class="career-card">
+      <img mat-card-image [src]="path.image" alt="{{ path.title }}" />
+      <mat-card-content>
+        <h3>{{ path.title }}</h3>
+        <p>{{ path.desc }}</p>
+        <div class="meta">
+          <span>Level: {{ path.level }}</span> | 
+          <span>Duration: {{ path.duration }}</span>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-raised-button color="primary" [routerLink]="['/courses']">
+          Explore Courses
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</section>
+
+<app-footer></app-footer>

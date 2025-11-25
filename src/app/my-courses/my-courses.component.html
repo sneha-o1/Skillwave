@@ -1,0 +1,28 @@
+<div class="my-courses-container">
+  <h2>My Courses</h2>
+
+  <div *ngIf="enrolledCourses.length === 0" class="empty-state">
+    <img src="https://cdn-icons-png.flaticon.com/512/4076/4076503.png" alt="No courses" />
+    <p>You haven’t enrolled in any courses yet.</p>
+    <a mat-raised-button color="primary" routerLink="/courses">Browse Courses</a>
+  </div>
+
+  <div class="courses-grid" *ngIf="enrolledCourses.length > 0">
+    <mat-card *ngFor="let course of enrolledCourses" class="course-card">
+      <img mat-card-image [src]="course.image" alt="{{ course.title }}" />
+      <mat-card-content>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.instructor }}</p>
+
+        <mat-progress-bar mode="determinate" [value]="course.progress || 0"></mat-progress-bar>
+        <small>{{ course.progress || 0 }}% completed</small>
+      </mat-card-content>
+
+      <mat-card-actions>
+       <button mat-flat-button color="primary" (click)="continueLearning(course.id)">Continue</button>
+<button mat-stroked-button color="accent" (click)="viewCourse(course.id)">View Details</button>
+
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

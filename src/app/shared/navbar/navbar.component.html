@@ -1,0 +1,26 @@
+<mat-toolbar color="primary" class="nav">
+  <span class="logo">SkillWave</span>
+  <span class="spacer"></span>
+
+  <a mat-button routerLink="/" routerLinkActive="active">Home</a>
+  <a mat-button routerLink="/my-courses" routerLinkActive="active">My Courses</a>
+  <!-- <a mat-button routerLink="/dashboard" routerLinkActive="active">Dashboard</a> -->
+  <a mat-button routerLink="/about" routerLinkActive="active">About</a>
+  <a mat-button routerLink="/api-demo">Community</a>
+
+
+  <span class="spacer"></span>
+
+  <!-- If not logged in -->
+  <ng-container *ngIf="!isLoggedIn; else loggedInLinks">
+    <a mat-button routerLink="/login" routerLinkActive="active">Login</a>
+    <a mat-stroked-button color="accent" routerLink="/signup" routerLinkActive="active">Sign Up</a>
+  </ng-container>
+
+  <!-- If logged in -->
+  <ng-template #loggedInLinks>
+    <span class="welcome-text">👋 Hi, {{ userName }}</span>
+    <a mat-button routerLink="/profile" routerLinkActive="active">My Profile</a>
+    <button mat-stroked-button color="warn" (click)="logout()">Logout</button>
+  </ng-template>
+</mat-toolbar>
